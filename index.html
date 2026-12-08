@@ -866,11 +866,18 @@ void main() {
       const [navScrolled, setNavScrolled] = useState(false);
       const [certModalOpen, setCertModalOpen] = useState(false);
       const [pptModalOpen, setPptModalOpen] = useState(false);
+      const [awardPreviewOpen, setAwardPreviewOpen] = useState(false);
+      const [icanPreviewOpen, setIcanPreviewOpen] = useState(false);
       const videoRef = useRef(null);
 
       const certificates = [
         'AI1.jpg', 'work1 .png', 'work3.png', 'work4.png',
         'work5.jpg', 'work6.jpg', 'work7.jpg', 'work8.jpg'
+      ];
+      // 竞赛获奖证书（与 AI 认证分开标注，避免混淆）
+      const awardCertificates = [
+        { src: 'hackathon-award.jpg', label: '2026 秋季 AI 黑客松 · 三等奖' },
+        { src: 'ican-award.png', label: '2026 iCAN 创新创业大赛 · 三等奖' }
       ];
 
       // 隐藏加载动画（React 成功挂载后）
@@ -1327,20 +1334,43 @@ void main() {
                           </h3>
                           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
                             独立设计并开发面向校园食堂的 <span className="text-white font-medium">「HS食光」</span> 小程序。以「今天吃什么」为切入点，搭建
-                            <span className="text-cyan-400 font-medium"> 口味画像 → 菜品库筛洗 → AI 饭搭子对话</span> 三层结构：用户先设定校区、辣度上限、忌口与每餐预算，算法逐层过滤出真正可点的菜，再由 AI 用自然语言讲清推荐理由（如「土匪猪肝 · 三楼风味小炒 · ¥14 · 辣度 3/5」）。把「按你的口味」从一句口号，做成一次可复盘的选择。
+                            <span className="text-cyan-400 font-medium"> 口味画像 → 菜品库筛洗 → AI 饭搭子对话</span> 三层结构：用户先设定校区、辣度上限、忌口与每餐预算，算法逐层过滤出真正可点的菜，再由 AI 用自然语言讲清推荐理由（如「土匪猪肝 · 三楼风味小炒 · ¥14 · 辣度 3/5」）。把「按你的口味」从一句口号，做成一次可复盘的选择。凭借该项目参加
+                            <span className="text-cyan-400 font-medium"> 2026 年秋季 AI 黑客松</span>，从创意构思、技术实现到现场展示全程独立完成，最终获
+                            <span className="text-cyan-400 font-medium"> 三等奖</span>（人工智能创新协会，2026.10）。
                           </p>
                           <div className="mt-6 flex flex-wrap gap-2">
-                            {['微信小程序', 'AI 推荐算法', '口味画像', '对话式交互', '信息架构'].map(tag => (
+                            {['微信小程序', 'AI 推荐算法', '口味画像', '对话式交互', '黑客松三等奖', '信息架构'].map(tag => (
                               <span key={tag} className="px-3 py-1 rounded-md bg-white/5 text-xs font-mono text-slate-300 border border-white/5">
                                 {tag}
                               </span>
                             ))}
                           </div>
+                          <button
+                            type="button"
+                            onClick={() => setAwardPreviewOpen(true)}
+                            className="mt-5 inline-flex items-center gap-3 rounded-xl border border-amber-400/25 bg-amber-400/[0.04] px-3 py-2 text-left hover:border-amber-400/60 hover:bg-amber-400/[0.08] transition-all duration-300 group/award"
+                          >
+                            <img
+                              loading="lazy"
+                              decoding="async"
+                              src="hackathon-award.jpg"
+                              alt="2026 秋季 AI 黑客松三等奖奖状"
+                              className="w-20 sm:w-24 h-14 sm:h-16 object-contain rounded-lg bg-[#0a0a0e] border border-amber-400/20"
+                              onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                            />
+                            <div className="text-left">
+                              <p className="text-xs sm:text-sm font-semibold text-amber-300">2026 秋季 AI 黑客松 · 三等奖</p>
+                              <p className="text-[10px] sm:text-xs font-mono text-slate-500 mt-1 flex items-center gap-1">
+                                人工智能创新协会 · 2026.10
+                                <IconArrowUpRight size={12} className="opacity-0 group-hover/award:opacity-100 transition-opacity" />
+                              </p>
+                            </div>
+                          </button>
                         </div>
                         <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
                           <span className="text-xs font-mono text-slate-400">覆盖 3 大校区 · 60+ 档口 · 双引擎推荐</span>
                           <button onClick={() => setCertModalOpen(true)} className="inline-flex items-center gap-1.5 text-sm font-semibold text-cyan-400 hover:text-white hover:bg-cyan-400/20 px-3 py-1.5 -mx-3 -my-1.5 rounded-lg transition-all duration-300">
-                            查看 AI 证书 <IconArrowUpRight size={16} />
+                            查看证书与奖项 <IconArrowUpRight size={16} />
                           </button>
                         </div>
                       </div>
@@ -1533,44 +1563,47 @@ void main() {
                   </div>
                   </BorderGlow>
 
-                  {/* 项目 6 — 先进机器人及仿真技术大赛 国赛入围 */}
+                  {/* 项目 6 — 先进机器人及仿真技术大赛 省赛二等奖 & 国赛入围 */}
                   <BorderGlow borderRadius={24} backgroundColor="#0c0d12" colors={['#f43f5e', '#fb7185', '#f97316']} glowRadius={46}>
                     <div className="group p-6 sm:p-10 lg:p-14">
                     <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
-                      <div data-motion-img className="lg:col-span-7 order-1 lg:order-2 overflow-hidden rounded-2xl border border-white/10 relative aspect-[16/10] bg-[radial-gradient(circle_at_50%_35%,#1e1014_0%,#120a0d_55%,#0a0b0f_100%)]">
-                        {/* 图片未就位时的占位层 */}
-                        <div className="absolute inset-0 flex flex-col items-center justify-center">
-                          <div className="w-14 h-14 rounded-2xl border border-rose-400/30 bg-rose-400/10 flex items-center justify-center text-rose-300 mb-4 [&>svg]:w-7 [&>svg]:h-7">
-                            <IconAward />
-                          </div>
-                          <p className="text-xs font-mono tracking-widest text-rose-300/80 uppercase">National Final</p>
-                          <p className="mt-2 text-sm text-slate-400">国赛入围通知</p>
+                      <div className="lg:col-span-7 order-1 lg:order-2 overflow-hidden rounded-2xl border border-white/10 relative aspect-[7/5] bg-[#0a0b0f]">
+                        <div className="relative z-10 grid grid-cols-2 w-full h-full">
+                          <img
+                            loading="lazy"
+                            decoding="async"
+                            src="7980_F05053036_省赛证书.jpg"
+                            alt="第十九届先进机器人及仿真技术大赛 广东赛区二等奖获奖证书"
+                            className="w-full h-full object-cover object-top"
+                            onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                          />
+                          <img
+                            loading="lazy"
+                            decoding="async"
+                            src="robot-contest-clean.jpg"
+                            alt="第十九届先进机器人及仿真技术大赛 国赛入围通知"
+                            className="w-full h-full object-cover object-top"
+                            onError={(e) => { e.currentTarget.style.opacity = '0'; }}
+                          />
                         </div>
-                        <img
-                          loading="lazy"
-                          decoding="async"
-                          src="robot-contest.jpg"
-                          alt="第十九届先进机器人及仿真技术大赛 国赛入围通知"
-                          className="relative z-10 w-full h-full object-contain py-4 sm:py-6 drop-shadow-[0_18px_40px_rgba(0,0,0,0.6)]"
-                          onError={(e) => { e.currentTarget.style.opacity = '0'; }}
-                        />
                         <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-mono text-rose-400">
                           ROBOTICS / COMPETITION
                         </div>
                       </div>
                       <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between">
                         <div>
-                          <div className="text-xs font-mono text-slate-400 mb-2">2026.10 · 已获国赛资格</div>
+                          <div className="text-xs font-mono text-slate-400 mb-2">2026.10 – 2026.11 · 省赛二等奖 &amp; 国赛入围</div>
                           <h3 className="text-2xl sm:text-3xl font-bold text-white group-hover:text-rose-400 transition-colors">
-                            第十九届先进机器人及仿真技术大赛 · 入围国赛
+                            第十九届先进机器人及仿真技术大赛 · 广东赛区二等奖
                           </h3>
                           <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
-                            以<span className="text-white font-medium">个人赛</span>身份（参赛单位：华南师范大学）参加第十九届先进机器人及仿真技术大赛
-                            <span className="text-white font-medium"> 水中机器鱼仿真组（第三赛季）</span>，独立完成「规则拆解 → 水下运动学建模 → 参数调优 → 仿真反复验证 → 答辩呈现」全流程，于 2026 年 10 月正式获得
-                            <span className="text-rose-400 font-medium"> 国赛入围资格</span>。全程自主推进方案设计与调试，把复杂的机器鱼运动逻辑拆成可验证、可复盘的仿真步骤。
+                            以<span className="text-white font-medium">个人赛</span>身份（参赛单位：华南师范大学，指导教师：杨坦）参加第十九届先进机器人及仿真技术大赛
+                            <span className="text-white font-medium"> 水中机器鱼仿真组</span>，独立完成「规则拆解 → 水下运动学建模 → 参数调优 → 仿真反复验证 → 答辩呈现」全流程。2026 年获
+                            <span className="text-rose-400 font-medium"> 广东赛区二等奖（个人赛·水中机器鱼仿真组·障碍竞速）</span>，并于 10 月取得
+                            <span className="text-rose-400 font-medium"> 国赛入围资格</span>；11 月 10 日收到中国仿真学会颁发的获奖证书。全程自主推进方案设计与调试，把复杂的机器鱼运动逻辑拆成可验证、可复盘的仿真步骤。
                           </p>
                           <div className="mt-6 flex flex-wrap gap-2">
-                            {['水中机器鱼仿真', '运动学建模', '参数调优', '独立备赛', '国赛入围'].map(tag => (
+                            {['广东赛区二等奖', '国赛入围', '水中机器鱼仿真', '个人赛', '运动学建模', '独立备赛'].map(tag => (
                               <span key={tag} className="px-3 py-1 rounded-md bg-white/5 text-xs font-mono text-slate-300 border border-white/5">
                                 {tag}
                               </span>
@@ -1578,9 +1611,59 @@ void main() {
                           </div>
                         </div>
                         <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
-                          <span className="text-xs font-mono text-slate-400">组委会通知 · 2026.10.18</span>
+                          <span className="text-xs font-mono text-slate-400">证书编号 20261901F050502509 · 中国仿真学会 · 2026.11.10</span>
                           <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-rose-400 px-3 py-1.5">
-                            国赛入围 <IconAward />
+                            省赛二等奖 &amp; 国赛入围 <IconAward />
+                          </span>
+                        </div>
+                      </div>
+                    </div>
+                  </div>
+                  </BorderGlow>
+
+                  {/* 项目 6.5 — iCAN 大学生创新创业大赛 三等奖 */}
+                  <BorderGlow borderRadius={24} backgroundColor="#0c0d12" colors={['#f59e0b', '#fbbf24', '#f97316']} glowRadius={46}>
+                    <div className="group p-6 sm:p-10 lg:p-14">
+                    <div className="grid grid-cols-1 lg:grid-cols-12 gap-10 items-center">
+                      <div className="lg:col-span-7 order-1 lg:order-2 overflow-hidden rounded-2xl border border-white/10 relative aspect-[16/10] bg-[#0a0a0e]">
+                        <img
+                          loading="lazy"
+                          decoding="async"
+                          src="ican-award.png"
+                          alt="2026 年 iCAN 大学生创新创业大赛 晟功杯应急救援机器人挑战赛复赛 三等奖证书"
+                          className="w-full h-full object-contain cursor-zoom-in hover:opacity-90 transition-opacity duration-300"
+                          onClick={() => setIcanPreviewOpen(true)}
+                        />
+                        <div className="absolute top-4 left-4 z-20 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-xs font-mono text-amber-400">
+                          COMPETITION / TEAM
+                        </div>
+                        <div className="absolute bottom-4 right-4 z-20 px-3 py-1 rounded-full bg-black/60 backdrop-blur-md border border-white/10 text-[10px] sm:text-xs font-mono text-amber-300/90">
+                          点击放大 ↗
+                        </div>
+                      </div>
+                      <div className="lg:col-span-5 order-2 lg:order-1 flex flex-col justify-between">
+                        <div>
+                          <div className="text-xs font-mono text-slate-400 mb-2">2026.11 · 团队赛 · 三等奖</div>
+                          <h3 className="text-2xl sm:text-3xl font-bold text-white group-hover:text-amber-400 transition-colors">
+                            2026 iCAN 大学生创新创业大赛 <span className="inline-block">· 三等奖</span>
+                          </h3>
+                          <p className="mt-4 text-slate-300 text-sm sm:text-base leading-relaxed">
+                            作为团队<span className="text-white font-medium">「数据拾光者」</span>成员，参加 2026 年 iCAN 大学生创新创业大赛
+                            <span className="text-white font-medium">「晟功杯」应急救援机器人挑战赛复赛</span>，参赛单位为华南师范大学，与徐子欣组队，在钟伟森、谭露琳老师指导下完成比赛，最终获
+                            <span className="text-amber-400 font-medium"> 三等奖</span>。从个人仿真到团队机器人，换的是赛道，不变的是把问题拆开、一步步做出来的习惯。
+                          </p>
+                          <div className="mt-6 flex flex-wrap gap-2">
+                            {['iCAN', '应急救援机器人', '团队赛', '三等奖', '数据拾光者'].map(tag => (
+                              <span key={tag} className="px-3 py-1 rounded-md bg-white/5 text-xs font-mono text-slate-300 border border-white/5">
+                                {tag}
+                              </span>
+                            ))}
+                          </div>
+                        </div>
+                        <div className="mt-8 pt-6 border-t border-white/10 flex items-center justify-between">
+                          <span className="text-xs font-mono text-slate-400">证书编号 iCANSGB20261117-0624 · 2026.11</span>
+                          <span className="inline-flex items-center gap-1.5 text-sm font-semibold text-amber-400 px-3 py-1.5">
+                            团队三等奖 <IconAward />
                           </span>
                         </div>
                       </div>
@@ -1705,7 +1788,7 @@ void main() {
                       </div>
                       <h3 className="text-xl font-bold text-white mb-3">现代前端交互交付</h3>
                       <p className="text-slate-400 text-sm leading-relaxed">
-                        熟练应用 HTML5、CSS3、JavaScript 与 React 生态，善用 Cursor 等现代工具快速搭建轻量级数字工具与响应式 Web 产品。
+                        熟练应用 HTML5、CSS3、JavaScript 与 React 生态，善用 Codex 等现代工具快速搭建轻量级数字工具与响应式 Web 产品。
                       </p>
                     </div>
                     <div className="mt-6 pt-4 border-t border-white/5 text-xs font-mono text-emerald-400">
@@ -1833,8 +1916,8 @@ void main() {
               <div className="relative z-10 bg-[#0c0d12] border border-white/10 rounded-3xl w-full max-w-5xl max-h-[90vh] overflow-y-auto p-6 sm:p-10" onClick={e => e.stopPropagation()}>
                 <div className="flex items-center justify-between mb-8">
                   <div>
-                    <h2 className="text-2xl sm:text-3xl font-bold text-white">AI 证书展示</h2>
-                    <p className="text-slate-400 text-sm mt-1">共 8 项 AI 专业认证</p>
+                    <h2 className="text-2xl sm:text-3xl font-bold text-white">证书与奖项展示</h2>
+                    <p className="text-slate-400 text-sm mt-1">8 项 AI 专业认证 + 2 项竞赛获奖</p>
                   </div>
                   <button onClick={() => setCertModalOpen(false)} className="p-2 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-all duration-300">
                     <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"/></svg>
@@ -1855,7 +1938,69 @@ void main() {
                       </div>
                     </div>
                   ))}
+                  {awardCertificates.map((award, i) => (
+                    <div key={`award-${i}`} className="rounded-xl overflow-hidden border border-amber-400/30 bg-amber-400/[0.03] group/cert cursor-pointer hover:border-amber-400/60 transition-all duration-300">
+                      <img
+                        loading="lazy"
+                        decoding="async"
+                        src={award.src}
+                        alt={award.label}
+                        className="w-full aspect-[4/3] object-contain bg-[#0a0a0e] p-2 group-hover/cert:scale-105 transition-all duration-500"
+                      />
+                      <div className="px-4 py-2 text-xs font-mono text-amber-300/90 text-center">
+                        {award.label}
+                      </div>
+                    </div>
+                  ))}
                 </div>
+              </div>
+            </div>
+          )}
+
+          {/* 黑客松奖状大图预览 */}
+          {awardPreviewOpen && (
+            <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-8" onClick={() => setAwardPreviewOpen(false)}>
+              <div className="absolute inset-0 bg-black/85 backdrop-blur-md" />
+              <div className="relative z-10 w-full max-w-5xl" onClick={e => e.stopPropagation()}>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 className="text-lg sm:text-2xl font-bold text-white">2026 秋季 AI 黑客松 · 三等奖</h2>
+                    <p className="text-slate-400 text-xs sm:text-sm mt-1">人工智能创新协会 · 2026.10 · 获奖人：黄麟</p>
+                  </div>
+                  <button onClick={() => setAwardPreviewOpen(false)} className="p-2 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-all duration-300">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <img
+                  src="hackathon-award.jpg"
+                  alt="2026 秋季 AI 黑客松三等奖奖状"
+                  className="w-full max-h-[80vh] object-contain rounded-2xl border border-amber-400/25 bg-[#0a0a0e] shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
+                />
+                <p className="text-center text-xs font-mono text-slate-500 mt-3">点击空白处或右上角关闭</p>
+              </div>
+            </div>
+          )}
+
+          {/* iCAN 奖状大图预览 */}
+          {icanPreviewOpen && (
+            <div className="fixed inset-0 z-[110] flex items-center justify-center p-4 sm:p-8" onClick={() => setIcanPreviewOpen(false)}>
+              <div className="absolute inset-0 bg-black/85 backdrop-blur-md" />
+              <div className="relative z-10 w-full max-w-5xl" onClick={e => e.stopPropagation()}>
+                <div className="flex items-center justify-between mb-4">
+                  <div>
+                    <h2 className="text-lg sm:text-2xl font-bold text-white">2026 iCAN 大学生创新创业大赛 · 三等奖</h2>
+                    <p className="text-slate-400 text-xs sm:text-sm mt-1">「晟功杯」应急救援机器人挑战赛复赛 · 团队「数据拾光者」· 2026.11</p>
+                  </div>
+                  <button onClick={() => setIcanPreviewOpen(false)} className="p-2 rounded-full hover:bg-white/10 text-slate-400 hover:text-white transition-all duration-300">
+                    <svg className="w-6 h-6" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M6 18L18 6M6 6l12 12"/></svg>
+                  </button>
+                </div>
+                <img
+                  src="ican-award.png"
+                  alt="2026 iCAN 大学生创新创业大赛三等奖证书"
+                  className="w-full max-h-[80vh] object-contain rounded-2xl border border-amber-400/25 bg-[#0a0a0e] shadow-[0_24px_80px_rgba(0,0,0,0.7)]"
+                />
+                <p className="text-center text-xs font-mono text-slate-500 mt-3">点击空白处或右上角关闭</p>
               </div>
             </div>
           )}
